@@ -1,0 +1,66 @@
+{
+  "id": "frost",
+  "name": "Frost",
+  "description": "Light editorial style with cool grays and crisp blue highlights.",
+  "colors": {
+    "background": "#F8FAFD",
+    "text": "#213042",
+    "heading": "#0F1E32",
+    "accent": "#2E75E8",
+    "accentSecondary": "#DFEAFE",
+    "muted": "#6B7B91",
+    "border": "#D5DFEE",
+    "codeBackground": "#E9EEF7"
+  },
+  "fonts": {
+    "heading": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 700,
+      "transform": "none"
+    },
+    "body": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 400,
+      "lineHeight": 1.6
+    },
+    "code": {
+      "family": "'JetBrains Mono', 'SFMono-Regular', monospace",
+      "size": "0.82em"
+    }
+  },
+  "slides": {
+    "titleSlide": {
+      "backgroundColor": "#EEF3FC",
+      "textColor": "#152338",
+      "accentColor": "#2E75E8",
+      "layout": "centered"
+    },
+    "contentSlide": {
+      "backgroundColor": "#F8FAFD",
+      "bulletStyle": "disc",
+      "bulletColor": "#2E75E8"
+    },
+    "mediaSlide": {
+      "imageCornerRadius": "10px",
+      "captionStyle": "normal",
+      "imageMaxWidth": "72%"
+    },
+    "bibliographySlide": {
+      "fontSize": "0.62em",
+      "columns": 2
+    }
+  },
+  "transitions": {
+    "slide": "slide",
+    "speed": "default"
+  },
+  "reveal": {
+    "width": 1920,
+    "height": 1080,
+    "margin": 0.04,
+    "center": true,
+    "hash": true,
+    "progress": true,
+    "controls": true
+  }
+}

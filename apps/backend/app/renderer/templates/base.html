@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css">
+
+  <style>
+    /* ─── Theme Overrides ─── */
+    :root {
+      --dm-bg: {{ theme.colors.background }};
+      --dm-text: {{ theme.colors.text }};
+      --dm-heading: {{ theme.colors.heading }};
+      --dm-accent: {{ theme.colors.accent }};
+      --dm-accent2: {{ theme.colors.accentSecondary }};
+      --dm-muted: {{ theme.colors.muted }};
+      --dm-border: {{ theme.colors.border }};
+      --dm-code-bg: {{ theme.colors.codeBackground }};
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .reveal {
+      font-family: {{ theme.fonts.body.family }};
+      font-weight: {{ theme.fonts.body.weight }};
+      line-height: {{ theme.fonts.body.lineHeight }};
+      color: var(--dm-text);
+      background: var(--dm-bg);
+    }
+
+    .reveal .slides section {
+      padding: 0.3em 0.55em 0.45em;
+      overflow: hidden;
+    }
+
+    .reveal .slides section > * {
+      max-width: 100%;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3 {
+      font-family: {{ theme.fonts.heading.family }};
+      font-weight: {{ theme.fonts.heading.weight }};
+      color: var(--dm-heading);
+      text-transform: {{ theme.fonts.heading.transform }};
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    .reveal h1 {
+      font-size: clamp(1.9em, 5.2vw, 2.8em);
+    }
+
+    .reveal h2 {
+      font-size: clamp(1.3em, 3.2vw, 2em);
+      margin-bottom: 0.35em;
+    }
+
+    .reveal p, .reveal li {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+      font-size: clamp(0.62em, 1.45vw, 0.95em);
+      line-height: 1.38;
+    }
+
+    .reveal code {
+      font-family: {{ theme.fonts.code.family }};
+      font-size: {{ theme.fonts.code.size }};
+      background: var(--dm-code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Title slide */
+    .slide-title {
+      background: {{ theme.slides.titleSlide.backgroundColor }} !important;
+      color: {{ theme.slides.titleSlide.textColor }} !important;
+    }
+    .slide-title h1 {
+      color: {{ theme.slides.titleSlide.textColor }} !important;
+      font-size: 2.8em;
+    }
+    .slide-title .accent-bar {
+      width: 120px;
+      height: 4px;
+      background: {{ theme.slides.titleSlide.accentColor }};
+      margin: 30px auto;
+    }
+
+    /* Content slide */
+    .slide-content ul {
+      list-style-type: {{ theme.slides.contentSlide.bulletStyle }};
+      text-align: left;
+      margin: 0.35em 0 0;
+      padding-left: 1.1em;
+      max-height: 58vh;
+      overflow: hidden;
+    }
+    .slide-content li::marker {
+      color: {{ theme.slides.contentSlide.bulletColor }};
+    }
+    .slide-content li {
+      margin-bottom: 0.34em;
+    }
+    .slide-media-inline {
+      max-width: 42%;
+      max-height: 30vh;
+      border-radius: 10px;
+      margin-top: 0.8em;
+      object-fit: cover;
+    }
+
+    /* Two-column */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.3em;
+      text-align: left;
+      align-items: start;
+      width: 100%;
+      min-width: 0;
+    }
+    .two-col-grid > div {
+      min-width: 0;
+    }
+
+    /* Media slide */
+    .media-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.3em;
+      width: 100%;
+      min-width: 0;
+    }
+    .media-grid .media-text,
+    .media-grid .media-visual {
+      min-width: 0;
+    }
+    .media-grid img {
+      width: 100%;
+      max-width: 100%;
+      max-height: min(56vh, 560px);
+      object-fit: cover;
+      display: block;
+      border-radius: {{ theme.slides.mediaSlide.imageCornerRadius }};
+    }
+    .media-grid .caption {
+      font-style: {{ theme.slides.mediaSlide.captionStyle }};
+      color: var(--dm-muted);
+      font-size: 0.46em;
+      line-height: 1.25;
+      max-width: 100%;
+      margin-top: 0.6em;
+      opacity: 0.82;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* Timeline */
+    .timeline-list {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+    }
+    .timeline-list li {
+      position: relative;
+      padding-left: 2em;
+      margin-bottom: 1em;
+    }
+    .timeline-list li::before {
+      content: '●';
+      color: var(--dm-accent);
+      position: absolute;
+      left: 0;
+    }
+
+    /* Bibliography */
+    .bib-list {
+      font-size: clamp(0.43em, 0.95vw, {{ theme.slides.bibliographySlide.fontSize }});
+      columns: {{ theme.slides.bibliographySlide.columns }};
+      column-gap: 2em;
+      text-align: left;
+    }
+    .bib-list p {
+      margin: 0 0 0.7em;
+      break-inside: avoid;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 1200px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-content ul {
+        max-height: 50vh;
+      }
+    }
+
+    /* Print / PDF */
+    @media print {
+      .reveal .slides section {
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      {% for slide in slides %}
+      {% if slide.type == "title" %}
+      <section class="slide-title" data-slide-id="{{ slide.id }}">
+        <h1>{{ slide.title }}</h1>
+        <div class="accent-bar"></div>
+        {% for bullet in slide.bullets %}
+        <p>{{ bullet }}</p>
+        {% endfor %}
+        <aside class="notes">{{ slide.speaker_notes }}</aside>
+      </section>
+
+      {% elif slide.type == "content" %}
+      <section class="slide-content" data-slide-id="{{ slide.id }}">
+        <h2>{{ slide.title }}</h2>
+        <ul>
+          {% for bullet in slide.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% for vs in slide.visual_slots %}
+        {% if vs.resolved_url %}
+        <img src="{{ vs.resolved_url }}" alt="{{ vs.query }}" class="slide-media-inline">
+        {% endif %}
+        {% endfor %}
+        <aside class="notes">{{ slide.speaker_notes }}</aside>
+      </section>
+
+      {% elif slide.type == "two_column" %}
+      <section class="slide-content" data-slide-id="{{ slide.id }}">
+        <h2>{{ slide.title }}</h2>
+        <div class="two-col-grid">
+          <div>
+            <ul>
+              {% for bullet in slide.bullets[:slide.bullets|length // 2 + 1] %}
+              <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div>
+            <ul>
+              {% for bullet in slide.bullets[slide.bullets|length // 2 + 1:] %}
+              <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        {% for vs in slide.visual_slots %}
+        {% if loop.first and vs.resolved_url %}
+        <img src="{{ vs.resolved_url }}" alt="{{ vs.query }}" class="slide-media-inline">
+        {% endif %}
+        {% endfor %}
+        <aside class="notes">{{ slide.speaker_notes }}</aside>
+      </section>
+
+      {% elif slide.type == "media" %}
+      <section class="slide-content" data-slide-id="{{ slide.id }}">
+        <h2>{{ slide.title }}</h2>
+        <div class="media-grid">
+          <div class="media-text">
+            <ul>
+              {% for bullet in slide.bullets %}
+              <li>{{ bullet }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% for vs in slide.visual_slots %}
+          {% if vs.resolved_url %}
+          <div class="media-visual">
+            <img src="{{ vs.resolved_url }}" alt="{{ vs.query }}">
+            {% if vs.attribution %}
+            <p class="caption" title="{{ vs.attribution }}">
+              {{ vs.attribution[:180] }}{% if vs.attribution|length > 180 %}…{% endif %}
+            </p>
+            {% endif %}
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        <aside class="notes">{{ slide.speaker_notes }}</aside>
+      </section>
+
+      {% elif slide.type == "timeline" %}
+      <section class="slide-content" data-slide-id="{{ slide.id }}">
+        <h2>{{ slide.title }}</h2>
+        <ul class="timeline-list">
+          {% for bullet in slide.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% for vs in slide.visual_slots %}
+        {% if loop.first and vs.resolved_url %}
+        <img src="{{ vs.resolved_url }}" alt="{{ vs.query }}" class="slide-media-inline">
+        {% endif %}
+        {% endfor %}
+        <aside class="notes">{{ slide.speaker_notes }}</aside>
+      </section>
+
+      {% elif slide.type == "bibliography" %}
+      <section class="slide-content" data-slide-id="{{ slide.id }}">
+        <h2>{{ slide.title }}</h2>
+        <div class="bib-list">
+          {% for bullet in slide.bullets %}
+          <p title="{{ bullet }}">
+            {{ bullet[:220] }}{% if bullet|length > 220 %}…{% endif %}
+          </p>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+  <script>
+    Reveal.initialize({
+      width: {{ theme.reveal.width }},
+      height: {{ theme.reveal.height }},
+      margin: {{ theme.reveal.margin }},
+      center: {{ theme.reveal.center | lower }},
+      hash: {{ theme.reveal.hash | lower }},
+      progress: {{ theme.reveal.progress | lower }},
+      controls: {{ theme.reveal.controls | lower }},
+      transition: '{{ theme.transitions.slide }}',
+      transitionSpeed: '{{ theme.transitions.speed }}',
+    });
+  </script>
+</body>
+</html>

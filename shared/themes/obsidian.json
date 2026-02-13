@@ -1,0 +1,66 @@
+{
+  "id": "obsidian",
+  "name": "Obsidian",
+  "description": "Cinematic dark navy theme with bright neutral text and cobalt accents.",
+  "colors": {
+    "background": "#070E1D",
+    "text": "#DFE8F7",
+    "heading": "#F4F8FF",
+    "accent": "#4D82FF",
+    "accentSecondary": "#102245",
+    "muted": "#9CB0CE",
+    "border": "#1A2D51",
+    "codeBackground": "#0E1A33"
+  },
+  "fonts": {
+    "heading": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 700,
+      "transform": "none"
+    },
+    "body": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 400,
+      "lineHeight": 1.55
+    },
+    "code": {
+      "family": "'JetBrains Mono', 'SFMono-Regular', monospace",
+      "size": "0.82em"
+    }
+  },
+  "slides": {
+    "titleSlide": {
+      "backgroundColor": "#070E1D",
+      "textColor": "#F4F8FF",
+      "accentColor": "#4D82FF",
+      "layout": "centered"
+    },
+    "contentSlide": {
+      "backgroundColor": "#0A1426",
+      "bulletStyle": "disc",
+      "bulletColor": "#4D82FF"
+    },
+    "mediaSlide": {
+      "imageCornerRadius": "12px",
+      "captionStyle": "normal",
+      "imageMaxWidth": "72%"
+    },
+    "bibliographySlide": {
+      "fontSize": "0.62em",
+      "columns": 2
+    }
+  },
+  "transitions": {
+    "slide": "fade",
+    "speed": "fast"
+  },
+  "reveal": {
+    "width": 1920,
+    "height": 1080,
+    "margin": 0.04,
+    "center": true,
+    "hash": true,
+    "progress": true,
+    "controls": true
+  }
+}

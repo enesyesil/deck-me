@@ -1,0 +1,66 @@
+{
+  "id": "ember",
+  "name": "Ember",
+  "description": "Warm charcoal palette with copper accents for high-contrast storytelling.",
+  "colors": {
+    "background": "#1A1414",
+    "text": "#F2E7DF",
+    "heading": "#FFF3EB",
+    "accent": "#FF7A2F",
+    "accentSecondary": "#3A2116",
+    "muted": "#C3A89A",
+    "border": "#4A2A1E",
+    "codeBackground": "#2A1D1A"
+  },
+  "fonts": {
+    "heading": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 700,
+      "transform": "none"
+    },
+    "body": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 400,
+      "lineHeight": 1.55
+    },
+    "code": {
+      "family": "'JetBrains Mono', 'SFMono-Regular', monospace",
+      "size": "0.82em"
+    }
+  },
+  "slides": {
+    "titleSlide": {
+      "backgroundColor": "#1A1414",
+      "textColor": "#FFF3EB",
+      "accentColor": "#FF7A2F",
+      "layout": "centered"
+    },
+    "contentSlide": {
+      "backgroundColor": "#201818",
+      "bulletStyle": "disc",
+      "bulletColor": "#FF7A2F"
+    },
+    "mediaSlide": {
+      "imageCornerRadius": "10px",
+      "captionStyle": "normal",
+      "imageMaxWidth": "72%"
+    },
+    "bibliographySlide": {
+      "fontSize": "0.62em",
+      "columns": 2
+    }
+  },
+  "transitions": {
+    "slide": "convex",
+    "speed": "default"
+  },
+  "reveal": {
+    "width": 1920,
+    "height": 1080,
+    "margin": 0.04,
+    "center": true,
+    "hash": true,
+    "progress": true,
+    "controls": true
+  }
+}

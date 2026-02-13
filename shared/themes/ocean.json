@@ -1,0 +1,66 @@
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "description": "Deep blue tone with cyan accents for clean, modern technical decks.",
+  "colors": {
+    "background": "#091C2B",
+    "text": "#E3EEF8",
+    "heading": "#F5FAFF",
+    "accent": "#2FB8E8",
+    "accentSecondary": "#14364F",
+    "muted": "#A7C3D8",
+    "border": "#24526F",
+    "codeBackground": "#123044"
+  },
+  "fonts": {
+    "heading": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 700,
+      "transform": "none"
+    },
+    "body": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 400,
+      "lineHeight": 1.56
+    },
+    "code": {
+      "family": "'JetBrains Mono', 'SFMono-Regular', monospace",
+      "size": "0.82em"
+    }
+  },
+  "slides": {
+    "titleSlide": {
+      "backgroundColor": "#091C2B",
+      "textColor": "#F5FAFF",
+      "accentColor": "#2FB8E8",
+      "layout": "centered"
+    },
+    "contentSlide": {
+      "backgroundColor": "#0D2335",
+      "bulletStyle": "disc",
+      "bulletColor": "#2FB8E8"
+    },
+    "mediaSlide": {
+      "imageCornerRadius": "10px",
+      "captionStyle": "normal",
+      "imageMaxWidth": "72%"
+    },
+    "bibliographySlide": {
+      "fontSize": "0.62em",
+      "columns": 2
+    }
+  },
+  "transitions": {
+    "slide": "fade",
+    "speed": "default"
+  },
+  "reveal": {
+    "width": 1920,
+    "height": 1080,
+    "margin": 0.04,
+    "center": true,
+    "hash": true,
+    "progress": true,
+    "controls": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "forest",
+  "name": "Forest",
+  "description": "Deep green presentation tone with moss accents and clean neutral text.",
+  "colors": {
+    "background": "#0E1A14",
+    "text": "#E6F2EA",
+    "heading": "#F3FBF6",
+    "accent": "#3FBF7F",
+    "accentSecondary": "#173428",
+    "muted": "#A7C6B4",
+    "border": "#27513D",
+    "codeBackground": "#152820"
+  },
+  "fonts": {
+    "heading": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 700,
+      "transform": "none"
+    },
+    "body": {
+      "family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "weight": 400,
+      "lineHeight": 1.55
+    },
+    "code": {
+      "family": "'JetBrains Mono', 'SFMono-Regular', monospace",
+      "size": "0.82em"
+    }
+  },
+  "slides": {
+    "titleSlide": {
+      "backgroundColor": "#0E1A14",
+      "textColor": "#F3FBF6",
+      "accentColor": "#3FBF7F",
+      "layout": "centered"
+    },
+    "contentSlide": {
+      "backgroundColor": "#12241B",
+      "bulletStyle": "disc",
+      "bulletColor": "#3FBF7F"
+    },
+    "mediaSlide": {
+      "imageCornerRadius": "10px",
+      "captionStyle": "normal",
+      "imageMaxWidth": "72%"
+    },
+    "bibliographySlide": {
+      "fontSize": "0.62em",
+      "columns": 2
+    }
+  },
+  "transitions": {
+    "slide": "slide",
+    "speed": "default"
+  },
+  "reveal": {
+    "width": 1920,
+    "height": 1080,
+    "margin": 0.04,
+    "center": true,
+    "hash": true,
+    "progress": true,
+    "controls": true
+  }
+}

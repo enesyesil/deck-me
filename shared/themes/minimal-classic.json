@@ -1,0 +1,71 @@
+{
+  "id": "minimal-classic",
+  "name": "Minimal Classic",
+  "description": "Clean, professional look with serif headings and sans-serif body.",
+
+  "colors": {
+    "background": "#FFFFFF",
+    "text": "#333333",
+    "heading": "#1A1A2E",
+    "accent": "#2F81F7",
+    "accentSecondary": "#E8F0FE",
+    "muted": "#6B7280",
+    "border": "#E5E7EB",
+    "codeBackground": "#F3F4F6"
+  },
+
+  "fonts": {
+    "heading": {
+      "family": "Georgia, 'Times New Roman', serif",
+      "weight": 700,
+      "transform": "none"
+    },
+    "body": {
+      "family": "'Inter', -apple-system, sans-serif",
+      "weight": 400,
+      "lineHeight": 1.6
+    },
+    "code": {
+      "family": "'JetBrains Mono', monospace",
+      "size": "0.85em"
+    }
+  },
+
+  "slides": {
+    "titleSlide": {
+      "backgroundColor": "#1A1A2E",
+      "textColor": "#FFFFFF",
+      "accentColor": "#5B9CF7",
+      "layout": "centered"
+    },
+    "contentSlide": {
+      "backgroundColor": "#FFFFFF",
+      "bulletStyle": "disc",
+      "bulletColor": "#2F81F7"
+    },
+    "mediaSlide": {
+      "imageCornerRadius": "8px",
+      "captionStyle": "italic",
+      "imageMaxWidth": "70%"
+    },
+    "bibliographySlide": {
+      "fontSize": "0.7em",
+      "columns": 2
+    }
+  },
+
+  "transitions": {
+    "slide": "slide",
+    "speed": "default"
+  },
+
+  "reveal": {
+    "width": 1920,
+    "height": 1080,
+    "margin": 0.04,
+    "center": true,
+    "hash": true,
+    "progress": true,
+    "controls": true
+  }
+}
